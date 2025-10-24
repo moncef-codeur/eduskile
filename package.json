@@ -1,0 +1,30 @@
+Text file: package.json
+Latest content with line numbers:
+1	{
+2	  "name": "eduskile-frontend",
+3	  "version": "1.0.0",
+4	  "type": "module",
+5	  "scripts": {
+6	    "dev": "vite",
+7	    "build": "vite build",
+8	    "preview": "vite preview --host --port 3000"
+9	  },
+10	  "dependencies": {
+11	    "@paypal/paypal-js": "^5.0.9",
+12	    "axios": "^1.6.2",
+13	    "chart.js": "^4.4.1",
+14	    "pinia": "^2.1.7",
+15	    "vue": "^3.3.8",
+16	    "vue-chartjs": "^5.2.0",
+17	    "vue-i18n": "^9.0.0",
+18	    "vue-router": "^4.2.5"
+19	  },
+20	  "devDependencies": {
+21	    "@vitejs/plugin-vue": "^4.5.2",
+22	    "autoprefixer": "^10.4.16",
+23	    "postcss": "^8.4.32",
+24	    "tailwindcss": "^3.3.6",
+25	    "vite": "^5.0.8"
+26	  }
+27	}
+28	

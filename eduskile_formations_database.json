@@ -1,0 +1,101 @@
+Text file: eduskile_formations_database.json
+Latest content with line numbers:
+2	  "metadata": {
+3	    "version": "1.0",
+4	    "date_creation": "2025-10-16",
+5	    "nombre_total_formations": 205,
+6	    "categories": {
+7	      "Système Français (Mission)": 81,
+8	      "British Curriculum": 30,
+9	      "American System": 20,
+10	      "Programme Bilingue Français/Anglais": 9,
+11	      "Primaire Digital": 20,
+12	      "Enseignement Supérieur": 30,
+13	      "Formations Professionnelles Entreprise": 15
+14	    }
+15	  },
+16	  "formations": [
+17	    {
+18	      "formation_id": "FR-6A7FAED4",
+19	      "titre": "Mathématiques - CP",
+20	      "titre_en": "Mathématiques - Grade CP",
+21	      "slug": "mathématiques-cp",
+22	      "categorie": "Système Français (Mission)",
+23	      "sous_categorie": "Primaire",
+24	      "systeme_educatif": "Français",
+25	      "niveau": "CP",
+26	      "matiere": "Mathématiques",
+27	      "specialite": null,
+28	      "description_courte": "Formation complète en Mathématiques pour le niveau CP du système français.",
+29	      "description_longue": "Cette formation premium couvre l'intégralité du programme de Mathématiques pour le niveau CP selon le programme de l'Éducation Nationale française. Elle comprend 18 cours vidéo en 4K, 180 exercices interactifs, 15 quiz d'évaluation et 3 projets pratiques. Préparation optimale aux examens officiels avec annales corrigées et simulations d'épreuves.",
+30	      "objectifs_pedagogiques": [
+31	        "Maîtriser l'intégralité du programme de Mathématiques niveau CP",
+32	        "Développer des compétences solides en résolution de problèmes",
+33	        "Se préparer efficacement aux examens officiels",
+34	        "Acquérir une méthodologie de travail rigoureuse",
+35	        "Progresser à son rythme avec un suivi personnalisé"
+36	      ],
+37	      "prerequis": [
+38	        "Aucun prérequis"
+39	      ],
+40	      "public_cible": [
+41	        "Élèves de CP",
+42	        "Parents souhaitant accompagner leur enfant",
+43	        "Enseignants cherchant des ressources complémentaires",
+44	        "Élèves en instruction à domicile"
+45	      ],
+46	      "duree_totale_heures": 60,
+47	      "nombre_modules": 3,
+48	      "nombre_chapitres": 18,
+49	      "langues_disponibles": [
+50	        "fr",
+51	        "en"
+52	      ],
+53	      "pays_cibles": [
+54	        "FR",
+55	        "BE",
+56	        "CH",
+57	        "CA",
+58	        "MA",
+59	        "SN"
+60	      ],
+61	      "prix": {
+62	        "devise": "EUR",
+63	        "montant_base": 250,
+64	        "montant_promo": 212,
+65	        "categorie_prix": "Entrée de gamme",
+66	        "modeles_achat": [
+67	          "Achat à vie",
+68	          "Abonnement mensuel (49€/mois)",
+69	          "Abonnement annuel (490€/an)"
+70	        ]
+71	      },
+72	      "contenu": {
+73	        "videos": {
+74	          "nombre": 18,
+75	          "duree_totale_minutes": 2160,
+76	          "resolution": "4K",
+77	          "sous_titres": [
+78	            "fr",
+79	            "en",
+80	            "es",
+81	            "ar"
+82	          ]
+83	        },
+84	        "exercices": {
+85	          "nombre": 180,
+86	          "types": [
+87	            "QCM",
+88	            "Vrai/Faux",
+89	            "Exercices à trous",
+90	            "Problèmes ouverts",
+91	            "Cas pratiques"
+92	          ]
+93	        },
+94	        "quiz": {
+95	          "nombre": 15,
+96	          "questions_totales": 225
+97	        },
+98	        "projets": {
+99	          "nombre": 3,
+100	          "types": [

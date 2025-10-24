@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Démo - Cerveau Humain</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); overflow: hidden; }
+        #container { width: 100vw; height: 100vh; position: relative; }
+        #info { position: absolute; top: 20px; left: 20px; right: 20px; background: rgba(255, 255, 255, 0.95); padding: 20px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 10; }
+        h1 { color: #9b59b6; font-size: 24px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .description { color: #555; font-size: 14px; line-height: 1.6; margin-bottom: 15px; }
+        .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+        button { background: #9b59b6; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 14px; cursor: pointer; transition: all 0.3s; }
+        button:hover { background: #8e44ad; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(155, 89, 182, 0.3); }
+        #labels { position: absolute; bottom: 20px; left: 20px; right: 20px; background: rgba(255, 255, 255, 0.95); padding: 15px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); z-index: 10; display: none; }
+        .label-item { display: flex; align-items: center; gap: 10px; margin: 5px 0; font-size: 13px; }
+        .color-box { width: 20px; height: 20px; border-radius: 4px; border: 2px solid #333; }
+        .close-btn { position: absolute; top: 10px; right: 10px; background: #9b59b6; color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 18px; line-height: 1; }
+    </style>
+</head>
+<body>
+    <div id="container"></div>
+    
+    <div id="info">
+        <button class="close-btn" onclick="window.close()">×</button>
+        <h1>🧠 Cerveau Humain en 3D</h1>
+        <div class="description">
+            Le cerveau humain contient environ 86 milliards de neurones et pèse environ 1,4 kg. Il contrôle toutes les fonctions du corps et de l'esprit.
+        </div>
+        <div class="controls">
+            <button onclick="toggleRotation()">⏸️ Pause/Play</button>
+            <button onclick="resetView()">🔄 Réinitialiser</button>
+            <button onclick="toggleLabels()">🏷️ Labels</button>
+        </div>
+    </div>
+    
+    <div id="labels">
+        <h3 style="margin-bottom: 10px; color: #9b59b6;">Parties du Cerveau</h3>
+        <div class="label-item">
+            <div class="color-box" style="background: #e91e63;"></div>
+            <span><strong>Cortex Cérébral</strong> - Pensée, mémoire, langage</span>
+        </div>
+        <div class="label-item">
+            <div class="color-box" style="background: #9c27b0;"></div>
+            <span><strong>Cervelet</strong> - Coordination et équilibre</span>
+        </div>
+        <div class="label-item">
+            <div class="color-box" style="background: #673ab7;"></div>
+            <span><strong>Tronc Cérébral</strong> - Fonctions vitales (respiration, rythme cardiaque)</span>
+        </div>
+        <div class="label-item">
+            <div class="color-box" style="background: #3f51b5;"></div>
+            <span><strong>Hippocampe</strong> - Mémoire et apprentissage</span>
+        </div>
+    </div>
+    
+    <script>
+        let scene, camera, renderer, brain, controls;
+        let rotating = true;
+        
+        function init() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x667eea);
+            
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 5;
+            
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.getElementById('container').appendChild(renderer.domElement);
+            
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(5, 5, 5);
+            scene.add(directionalLight);
+            
+            createBrain();
+            
+            window.addEventListener('resize', onWindowResize);
+            animate();
+        }
+        
+        function createBrain() {
+            brain = new THREE.Group();
+            
+            // Hémisphère gauche
+            const leftHemisphereGeometry = new THREE.SphereGeometry(1.2, 32, 32, 0, Math.PI);
+            const leftHemisphereMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0xe91e63,
+                shininess: 20,
+                flatShading: true
+            });
+            const leftHemisphere = new THREE.Mesh(leftHemisphereGeometry, leftHemisphereMaterial);
+            leftHemisphere.rotation.y = Math.PI / 2;
+            brain.add(leftHemisphere);
+            
+            // Hémisphère droit
+            const rightHemisphereGeometry = new THREE.SphereGeometry(1.2, 32, 32, 0, Math.PI);
+            const rightHemisphereMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0xd81b60,
+                shininess: 20,
+                flatShading: true
+            });
+            const rightHemisphere = new THREE.Mesh(rightHemisphereGeometry, rightHemisphereMaterial);
+            rightHemisphere.rotation.y = -Math.PI / 2;
+            brain.add(rightHemisphere);
+            
+            // Cervelet
+            const cerebellumGeometry = new THREE.SphereGeometry(0.5, 32, 32);
+            cerebellumGeometry.scale(1, 0.7, 1);
+            const cerebellumMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0x9c27b0,
+                shininess: 20
+            });
+            const cerebellum = new THREE.Mesh(cerebellumGeometry, cerebellumMaterial);
+            cerebellum.position.set(0, -1, -0.8);
+            brain.add(cerebellum);
+            
+            // Tronc cérébral
+            const brainstemGeometry = new THREE.CylinderGeometry(0.3, 0.4, 1.2, 32);
+            const brainstemMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0x673ab7,
+                shininess: 20
+            });
+            const brainstem = new THREE.Mesh(brainstemGeometry, brainstemMaterial);
+            brainstem.position.set(0, -1.5, 0);
+            brain.add(brainstem);
+            
+            // Sillons (détails du cortex)
+            for (let i = 0; i < 20; i++) {
+                const grooveGeometry = new THREE.TorusGeometry(0.8 + Math.random() * 0.4, 0.02, 8, 32);
+                const grooveMaterial = new THREE.MeshPhongMaterial({ 
+                    color: 0xc2185b,
+                    shininess: 10
+                });
+                const groove = new THREE.Mesh(grooveGeometry, grooveMaterial);
+                groove.rotation.x = Math.random() * Math.PI;
+                groove.rotation.y = Math.random() * Math.PI;
+                groove.rotation.z = Math.random() * Math.PI;
+                groove.position.set(
+                    (Math.random() - 0.5) * 0.5,
+                    (Math.random() - 0.5) * 0.5,
+                    (Math.random() - 0.5) * 0.5
+                );
+                brain.add(groove);
+            }
+            
+            scene.add(brain);
+        }
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            if (rotating) {
+                brain.rotation.y += 0.005;
+            }
+            
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+        
+        function toggleRotation() { rotating = !rotating; }
+        function resetView() { camera.position.set(0, 0, 5); controls.reset(); }
+        function toggleLabels() {
+            const labels = document.getElementById('labels');
+            labels.style.display = labels.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        init();
+    </script>
+</body>
+</html>
+

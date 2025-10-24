@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Démo - Cœur Humain</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+        
+        #container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        
+        #info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+        
+        h1 {
+            color: #e74c3c;
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .description {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        #labels {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        
+        .label-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 5px 0;
+            font-size: 13px;
+        }
+        
+        .color-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid #333;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+    <div id="container"></div>
+    
+    <div id="info">
+        <button class="close-btn" onclick="window.close()">×</button>
+        <h1>🫀 Cœur Humain en 3D</h1>
+        <div class="description">
+            Le cœur est un muscle creux qui pompe le sang dans tout le corps. Il bat environ 100 000 fois par jour et pompe environ 7 500 litres de sang.
+        </div>
+        <div class="controls">
+            <button onclick="toggleRotation()">⏸️ Pause/Play</button>
+            <button onclick="resetView()">🔄 Réinitialiser</button>
+            <button onclick="toggleLabels()">🏷️ Labels</button>
+        </div>
+    </div>
+    
+    <div id="labels" style="display: none;">
+        <h3 style="margin-bottom: 10px; color: #e74c3c;">Parties du Cœur</h3>
+        <div class="label-item">
+            <div class="color-box" style="background: #e74c3c;"></div>
+            <span><strong>Ventricule Gauche</strong> - Pompe le sang oxygéné vers le corps</span>
+        </div>
+        <div class="label-item">
+            <div class="color-box" style="background: #c0392b;"></div>
+            <span><strong>Ventricule Droit</strong> - Pompe le sang vers les poumons</span>
+        </div>
+        <div class="label-item">
+            <div class="color-box" style="background: #e67e22;"></div>
+            <span><strong>Oreillettes</strong> - Reçoivent le sang des veines</span>
+        </div>
+        <div class="label-item">
+            <div class="color-box" style="background: #3498db;"></div>
+            <span><strong>Aorte</strong> - Plus grande artère du corps</span>
+        </div>
+    </div>
+    
+    <script>
+        let scene, camera, renderer, heart, controls;
+        let rotating = true;
+        
+        function init() {
+            // Scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x667eea);
+            
+            // Camera
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 5;
+            
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.getElementById('container').appendChild(renderer.domElement);
+            
+            // Controls
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            
+            // Lights
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(5, 5, 5);
+            scene.add(directionalLight);
+            
+            // Create Heart
+            createHeart();
+            
+            // Handle resize
+            window.addEventListener('resize', onWindowResize);
+            
+            // Start animation
+            animate();
+        }
+        
+        function createHeart() {
+            heart = new THREE.Group();
+            
+            // Ventricule gauche (principal)
+            const leftVentricleGeometry = new THREE.SphereGeometry(1, 32, 32);
+            leftVentricleGeometry.scale(1, 1.3, 0.9);
+            const leftVentricleMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0xe74c3c,
+                shininess: 30
+            });
+            const leftVentricle = new THREE.Mesh(leftVentricleGeometry, leftVentricleMaterial);
+            leftVentricle.position.set(-0.3, -0.3, 0);
+            heart.add(leftVentricle);
+            
+            // Ventricule droit
+            const rightVentricleGeometry = new THREE.SphereGeometry(0.8, 32, 32);
+            rightVentricleGeometry.scale(1, 1.2, 0.9);
+            const rightVentricleMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0xc0392b,
+                shininess: 30
+            });
+            const rightVentricle = new THREE.Mesh(rightVentricleGeometry, rightVentricleMaterial);
+            rightVentricle.position.set(0.5, -0.2, 0.1);
+            heart.add(rightVentricle);
+            
+            // Oreillette gauche
+            const leftAtriumGeometry = new THREE.SphereGeometry(0.6, 32, 32);
+            const leftAtriumMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0xe67e22,
+                shininess: 30
+            });
+            const leftAtrium = new THREE.Mesh(leftAtriumGeometry, leftAtriumMaterial);
+            leftAtrium.position.set(-0.5, 0.8, 0);
+            heart.add(leftAtrium);
+            
+            // Oreillette droite
+            const rightAtriumGeometry = new THREE.SphereGeometry(0.55, 32, 32);
+            const rightAtriumMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0xd35400,
+                shininess: 30
+            });
+            const rightAtrium = new THREE.Mesh(rightAtriumGeometry, rightAtriumMaterial);
+            rightAtrium.position.set(0.6, 0.7, 0.1);
+            heart.add(rightAtrium);
+            
+            // Aorte
+            const aortaGeometry = new THREE.CylinderGeometry(0.2, 0.25, 1.5, 32);
+            const aortaMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0x3498db,
+                shininess: 30
+            });
+            const aorta = new THREE.Mesh(aortaGeometry, aortaMaterial);
+            aorta.position.set(-0.2, 1.5, 0);
+            aorta.rotation.z = Math.PI / 6;
+            heart.add(aorta);
+            
+            // Artère pulmonaire
+            const pulmonaryArteryGeometry = new THREE.CylinderGeometry(0.18, 0.22, 1.2, 32);
+            const pulmonaryArteryMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0x2980b9,
+                shininess: 30
+            });
+            const pulmonaryArtery = new THREE.Mesh(pulmonaryArteryGeometry, pulmonaryArteryMaterial);
+            pulmonaryArtery.position.set(0.5, 1.3, 0.1);
+            pulmonaryArtery.rotation.z = -Math.PI / 8;
+            heart.add(pulmonaryArtery);
+            
+            scene.add(heart);
+            
+            // Animation de battement
+            animateHeartbeat();
+        }
+        
+        function animateHeartbeat() {
+            const initialScale = heart.scale.clone();
+            
+            function beat() {
+                const duration = 1000; // 1 seconde
+                const startTime = Date.now();
+                
+                function update() {
+                    const elapsed = Date.now() - startTime;
+                    const progress = (elapsed % duration) / duration;
+                    
+                    // Effet de battement (systole/diastole)
+                    const scale = 1 + Math.sin(progress * Math.PI * 2) * 0.05;
+                    heart.scale.set(scale, scale, scale);
+                    
+                    requestAnimationFrame(update);
+                }
+                
+                update();
+            }
+            
+            beat();
+        }
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            if (rotating) {
+                heart.rotation.y += 0.005;
+            }
+            
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+        
+        function toggleRotation() {
+            rotating = !rotating;
+        }
+        
+        function resetView() {
+            camera.position.set(0, 0, 5);
+            controls.reset();
+        }
+        
+        function toggleLabels() {
+            const labels = document.getElementById('labels');
+            labels.style.display = labels.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        // Initialize
+        init();
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,364 @@
+Text file: FR-6A7FAED4.json
+Reading lines: 1-500 (file has 904 lines)
+Latest content with line numbers:
+1	{
+2	  "formation_id": "FR-6A7FAED4",
+3	  "titre": "Mathématiques - CP",
+4	  "titre_en": "Mathématiques - Grade CP",
+5	  "slug": "mathématiques-cp",
+6	  "categorie": "Système Français (Mission)",
+7	  "sous_categorie": "Primaire",
+8	  "systeme_educatif": "Français",
+9	  "niveau": "CP",
+10	  "matiere": "Mathématiques",
+11	  "specialite": null,
+12	  "description_courte": "Formation complète en Mathématiques pour le niveau CP du système français.",
+13	  "description_longue": "Cette formation premium couvre l'intégralité du programme de Mathématiques pour le niveau CP selon le programme de l'Éducation Nationale française. Elle comprend 18 cours vidéo en 4K, 180 exercices interactifs, 15 quiz d'évaluation et 3 projets pratiques. Préparation optimale aux examens officiels avec annales corrigées et simulations d'épreuves.",
+14	  "objectifs_pedagogiques": [
+15	    "Maîtriser l'intégralité du programme de Mathématiques niveau CP",
+16	    "Développer des compétences solides en résolution de problèmes",
+17	    "Se préparer efficacement aux examens officiels",
+18	    "Acquérir une méthodologie de travail rigoureuse",
+19	    "Progresser à son rythme avec un suivi personnalisé"
+20	  ],
+21	  "prerequis": [
+22	    "Aucun prérequis"
+23	  ],
+24	  "public_cible": [
+25	    "Élèves de CP",
+26	    "Parents souhaitant accompagner leur enfant",
+27	    "Enseignants cherchant des ressources complémentaires",
+28	    "Élèves en instruction à domicile"
+29	  ],
+30	  "duree_totale_heures": 60,
+31	  "nombre_modules": 3,
+32	  "nombre_chapitres": 18,
+33	  "langues_disponibles": [
+34	    "fr",
+35	    "en"
+36	  ],
+37	  "pays_cibles": [
+38	    "FR",
+39	    "BE",
+40	    "CH",
+41	    "CA",
+42	    "MA",
+43	    "SN"
+44	  ],
+45	  "prix": {
+46	    "devise": "EUR",
+47	    "montant_base": 250,
+48	    "montant_promo": 212,
+49	    "categorie_prix": "Entrée de gamme",
+50	    "modeles_achat": [
+51	      "Achat à vie",
+52	      "Abonnement mensuel (49€/mois)",
+53	      "Abonnement annuel (490€/an)"
+54	    ]
+55	  },
+56	  "contenu": {
+57	    "videos": {
+58	      "nombre": 18,
+59	      "duree_totale_minutes": 2160,
+60	      "resolution": "4K",
+61	      "sous_titres": [
+62	        "fr",
+63	        "en",
+64	        "es",
+65	        "ar"
+66	      ]
+67	    },
+68	    "exercices": {
+69	      "nombre": 180,
+70	      "types": [
+71	        "QCM",
+72	        "Vrai/Faux",
+73	        "Exercices à trous",
+74	        "Problèmes ouverts",
+75	        "Cas pratiques"
+76	      ]
+77	    },
+78	    "quiz": {
+79	      "nombre": 15,
+80	      "questions_totales": 225
+81	    },
+82	    "projets": {
+83	      "nombre": 3,
+84	      "types": [
+85	        "Projet guidé",
+86	        "Projet semi-autonome",
+87	        "Projet autonome"
+88	      ]
+89	    },
+90	    "supports_telechargables": {
+91	      "fiches_memo": 18,
+92	      "workbooks": 3,
+93	      "slides": 18
+94	    }
+95	  },
+96	  "modules": [
+97	    {
+98	      "module_id": "M1",
+99	      "titre": "Fondamentaux",
+100	      "description": "Module 1 : Fondamentaux",
+101	      "duree_heures": 20,
+102	      "nombre_chapitres": 6,
+103	      "chapitres": [
+104	        {
+105	          "chapitre_id": "M1C1",
+106	          "titre": "Chapitre 1",
+107	          "duree_minutes": 200,
+108	          "contenu": {
+109	            "video": {
+110	              "titre": "Cours vidéo - Chapitre 1",
+111	              "duree_minutes": 120,
+112	              "resolution": "4K",
+113	              "sous_titres": [
+114	                "fr",
+115	                "en",
+116	                "es"
+117	              ]
+118	            },
+119	            "fiche_memo": {
+120	              "titre": "Fiche mémo - Chapitre 1",
+121	              "pages": 3,
+122	              "format": "PDF"
+123	            },
+124	            "exercices": {
+125	              "nombre": 10,
+126	              "types": [
+127	                "QCM",
+128	                "Vrai/Faux",
+129	                "Problèmes ouverts"
+130	              ]
+131	            },
+132	            "quiz": {
+133	              "nombre_questions": 5,
+134	              "duree_minutes": 10
+135	            }
+136	          },
+137	          "objectifs": [
+138	            "Comprendre les concepts fondamentaux",
+139	            "Appliquer les méthodes",
+140	            "Résoudre des problèmes pratiques"
+141	          ]
+142	        },
+143	        {
+144	          "chapitre_id": "M1C2",
+145	          "titre": "Chapitre 2",
+146	          "duree_minutes": 200,
+147	          "contenu": {
+148	            "video": {
+149	              "titre": "Cours vidéo - Chapitre 2",
+150	              "duree_minutes": 120,
+151	              "resolution": "4K",
+152	              "sous_titres": [
+153	                "fr",
+154	                "en",
+155	                "es"
+156	              ]
+157	            },
+158	            "fiche_memo": {
+159	              "titre": "Fiche mémo - Chapitre 2",
+160	              "pages": 3,
+161	              "format": "PDF"
+162	            },
+163	            "exercices": {
+164	              "nombre": 10,
+165	              "types": [
+166	                "QCM",
+167	                "Vrai/Faux",
+168	                "Problèmes ouverts"
+169	              ]
+170	            },
+171	            "quiz": {
+172	              "nombre_questions": 5,
+173	              "duree_minutes": 10
+174	            }
+175	          },
+176	          "objectifs": [
+177	            "Comprendre les concepts fondamentaux",
+178	            "Appliquer les méthodes",
+179	            "Résoudre des problèmes pratiques"
+180	          ]
+181	        },
+182	        {
+183	          "chapitre_id": "M1C3",
+184	          "titre": "Chapitre 3",
+185	          "duree_minutes": 200,
+186	          "contenu": {
+187	            "video": {
+188	              "titre": "Cours vidéo - Chapitre 3",
+189	              "duree_minutes": 120,
+190	              "resolution": "4K",
+191	              "sous_titres": [
+192	                "fr",
+193	                "en",
+194	                "es"
+195	              ]
+196	            },
+197	            "fiche_memo": {
+198	              "titre": "Fiche mémo - Chapitre 3",
+199	              "pages": 3,
+200	              "format": "PDF"
+201	            },
+202	            "exercices": {
+203	              "nombre": 10,
+204	              "types": [
+205	                "QCM",
+206	                "Vrai/Faux",
+207	                "Problèmes ouverts"
+208	              ]
+209	            },
+210	            "quiz": {
+211	              "nombre_questions": 5,
+212	              "duree_minutes": 10
+213	            }
+214	          },
+215	          "objectifs": [
+216	            "Comprendre les concepts fondamentaux",
+217	            "Appliquer les méthodes",
+218	            "Résoudre des problèmes pratiques"
+219	          ]
+220	        },
+221	        {
+222	          "chapitre_id": "M1C4",
+223	          "titre": "Chapitre 4",
+224	          "duree_minutes": 200,
+225	          "contenu": {
+226	            "video": {
+227	              "titre": "Cours vidéo - Chapitre 4",
+228	              "duree_minutes": 120,
+229	              "resolution": "4K",
+230	              "sous_titres": [
+231	                "fr",
+232	                "en",
+233	                "es"
+234	              ]
+235	            },
+236	            "fiche_memo": {
+237	              "titre": "Fiche mémo - Chapitre 4",
+238	              "pages": 3,
+239	              "format": "PDF"
+240	            },
+241	            "exercices": {
+242	              "nombre": 10,
+243	              "types": [
+244	                "QCM",
+245	                "Vrai/Faux",
+246	                "Problèmes ouverts"
+247	              ]
+248	            },
+249	            "quiz": {
+250	              "nombre_questions": 5,
+251	              "duree_minutes": 10
+252	            }
+253	          },
+254	          "objectifs": [
+255	            "Comprendre les concepts fondamentaux",
+256	            "Appliquer les méthodes",
+257	            "Résoudre des problèmes pratiques"
+258	          ]
+259	        },
+260	        {
+261	          "chapitre_id": "M1C5",
+262	          "titre": "Chapitre 5",
+263	          "duree_minutes": 200,
+264	          "contenu": {
+265	            "video": {
+266	              "titre": "Cours vidéo - Chapitre 5",
+267	              "duree_minutes": 120,
+268	              "resolution": "4K",
+269	              "sous_titres": [
+270	                "fr",
+271	                "en",
+272	                "es"
+273	              ]
+274	            },
+275	            "fiche_memo": {
+276	              "titre": "Fiche mémo - Chapitre 5",
+277	              "pages": 3,
+278	              "format": "PDF"
+279	            },
+280	            "exercices": {
+281	              "nombre": 10,
+282	              "types": [
+283	                "QCM",
+284	                "Vrai/Faux",
+285	                "Problèmes ouverts"
+286	              ]
+287	            },
+288	            "quiz": {
+289	              "nombre_questions": 5,
+290	              "duree_minutes": 10
+291	            }
+292	          },
+293	          "objectifs": [
+294	            "Comprendre les concepts fondamentaux",
+295	            "Appliquer les méthodes",
+296	            "Résoudre des problèmes pratiques"
+297	          ]
+298	        },
+299	        {
+300	          "chapitre_id": "M1C6",
+301	          "titre": "Chapitre 6",
+302	          "duree_minutes": 200,
+303	          "contenu": {
+304	            "video": {
+305	              "titre": "Cours vidéo - Chapitre 6",
+306	              "duree_minutes": 120,
+307	              "resolution": "4K",
+308	              "sous_titres": [
+309	                "fr",
+310	                "en",
+311	                "es"
+312	              ]
+313	            },
+314	            "fiche_memo": {
+315	              "titre": "Fiche mémo - Chapitre 6",
+316	              "pages": 3,
+317	              "format": "PDF"
+318	            },
+319	            "exercices": {
+320	              "nombre": 10,
+321	              "types": [
+322	                "QCM",
+323	                "Vrai/Faux",
+324	                "Problèmes ouverts"
+325	              ]
+326	            },
+327	            "quiz": {
+328	              "nombre_questions": 5,
+329	              "duree_minutes": 10
+330	            }
+331	          },
+332	          "objectifs": [
+333	            "Comprendre les concepts fondamentaux",
+334	            "Appliquer les méthodes",
+335	            "Résoudre des problèmes pratiques"
+336	          ]
+337	        }
+338	      ],
+339	      "projet_pratique": {
+340	        "titre": "Projet pratique - Fondamentaux",
+341	        "description": "Mise en application des connaissances acquises",
+342	        "duree_heures": 6,
+343	        "evaluation": true
+344	      },
+345	      "evaluation_module": {
+346	        "quiz_final": true,
+347	        "nombre_questions": 20,
+348	        "duree_minutes": 30,
+349	        "note_minimale": 70
+350	      }
+351	    },
+352	    {
+353	      "module_id": "M2",
+354	      "titre": "Approfondissement 1",
+355	      "description": "Module 2 : Approfondissement 1",
+356	      "duree_heures": 20,
+357	      "nombre_chapitres": 6,
+358	      "chapitres": [
+359	        {
+360	          "chapitre_id": "M2C1",
+361	(Content truncated due to size limit. Use page ranges or line ranges to read remaining content)

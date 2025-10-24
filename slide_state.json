@@ -1,0 +1,148 @@
+{
+  "project_info": {
+    "title": "EDUSKILE - La Plateforme E-Learning Propulsée par l'IA",
+    "created": 1761215981.9252648,
+    "last_updated": 1761216071.975875,
+    "total_slides": 17
+  },
+  "slides": {
+    "titre": "edited",
+    "probleme": "edited",
+    "solution": "edit_pending",
+    "demo": "edit_pending",
+    "marche": "edit_pending",
+    "concurrence": "edit_pending",
+    "modele_economique": "edit_pending",
+    "projections": "edit_pending",
+    "go_to_market": "edit_pending",
+    "equipe": "edit_pending",
+    "roadmap": "edit_pending",
+    "fonds": "edit_pending",
+    "risques": "edit_pending",
+    "kpis": "edit_pending",
+    "vision": "edit_pending",
+    "appel_action": "edit_pending",
+    "annexes": "edit_pending"
+  },
+  "outline": [
+    {
+      "id": "titre",
+      "title": "EDUSKILE - La Plateforme E-Learning Propulsée par l'IA",
+      "summary": "Page de titre avec logo Eduskile, sous-titre accrocheur et informations de présentation. Design premium avec dégradés bleu-violet-rose.",
+      "image_plan": "Logo Eduskile professionnel, image de fond montrant des étudiants utilisant une plateforme moderne sur tablette/ordinateur",
+      "slide_template_key": ""
+    },
+    {
+      "id": "probleme",
+      "title": "Le Problème - Un Marché en Crise d'Innovation",
+      "summary": "68% des apprenants abandonnent leurs cours en ligne par manque d'engagement et de personnalisation. Graphique comparatif montrant le taux d'abandon en ligne (68%) vs présentiel (15%). Points clés : manque de personnalisation, support limité, déconnexion marché du travail.",
+      "image_plan": "Graphique en barres comparant les taux d'abandon (68% vs 15%), icônes représentant les problèmes (personne frustrée, support client absent, etc.)",
+      "slide_template_key": ""
+    },
+    {
+      "id": "solution",
+      "title": "Notre Solution - L'IA au Service de l'Apprentissage",
+      "summary": "Eduskile transforme l'apprentissage avec l'IA, les avatars vidéos et le suivi personnalisé en temps réel. Taux de complétion augmenté de 68% à 87%. Points clés : avatars vidéos réalistes, IA personnalisée, chat tuteur 24/7, analytics avancés, gamification.",
+      "image_plan": "Screenshots de la plateforme montrant l'avatar vidéo en action, le chat IA et le dashboard analytics. Composition en 3 colonnes.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "demo",
+      "title": "Démonstration Produit - L'Expérience Eduskile",
+      "summary": "Parcours utilisateur en 6 étapes : onboarding intelligent, cours personnalisé, apprentissage interactif, support temps réel, évaluation continue, certification reconnue. Métriques d'engagement : 45 min/session, 4,2 sessions/semaine, 4,8/5 satisfaction.",
+      "image_plan": "Diagramme de flux montrant le parcours utilisateur avec icônes pour chaque étape, captures d'écran de l'interface à chaque point clé",
+      "slide_template_key": ""
+    },
+    {
+      "id": "marche",
+      "title": "Marché Cible - Un Océan Bleu de 300 Milliards USD",
+      "summary": "Le marché e-learning explose avec une croissance de 14% par an, atteignant 842 milliards USD en 2030. Segments cibles : reconversion professionnelle (40%), montée en compétences (35%), étudiants (15%), entreprises (10%). Expansion géographique : France, Afrique francophone, Europe.",
+      "image_plan": "Graphique de croissance du marché 2024-2030 en courbe ascendante, carte du monde avec zones géographiques ciblées colorées, graphique en camembert des segments",
+      "slide_template_key": ""
+    },
+    {
+      "id": "concurrence",
+      "title": "Analyse Concurrentielle - Nous Surpassons les Leaders",
+      "summary": "Tableau comparatif Eduskile vs Coursera vs Udemy vs LinkedIn Learning. Points forts Eduskile : prix 50% inférieur (29 EUR vs 59 USD), taux de complétion 2,7x supérieur (87% vs 32%), IA personnalisée, avatars vidéos, chat tuteur 24/7, taux d'embauche 85%.",
+      "image_plan": "Tableau comparatif avec logos des concurrents, icônes check/cross, graphique en barres comparant les taux de complétion",
+      "slide_template_key": ""
+    },
+    {
+      "id": "modele_economique",
+      "title": "Modèle Économique - Rentabilité Dès l'Année 3",
+      "summary": "3 sources de revenus : Abonnements B2C (60%), Licences B2B (30%), Marketplace & Services (10%). Métriques clés : CAC 50 EUR, LTV 870 EUR, ratio LTV/CAC 17,4x, taux de rétention 75%, marge brute 85%.",
+      "image_plan": "Graphique en camembert des sources de revenus avec pourcentages, cartes des 3 plans d'abonnement (Gratuit, Premium, VIP) avec prix",
+      "slide_template_key": ""
+    },
+    {
+      "id": "projections",
+      "title": "Projections Financières - Croissance Exponentielle",
+      "summary": "De 156K EUR en Année 1 à 10,4M EUR en Année 5, avec rentabilité atteinte dès l'Année 3. Tableau de projections : utilisateurs actifs, abonnés payants, revenu total, EBITDA. Marge EBITDA passe de -29% à 62%.",
+      "image_plan": "Graphique en barres empilées montrant la croissance du revenu année par année, courbe de l'EBITDA superposée montrant le passage au positif en Année 3",
+      "slide_template_key": ""
+    },
+    {
+      "id": "go_to_market",
+      "title": "Stratégie Go-to-Market - Acquisition Virale",
+      "summary": "Stratégie d'acquisition multicanale en 3 phases : Lancement (Content Marketing, Social Media, Partenariats Pôle Emploi), Croissance (Publicité payante, Partenariats entreprises, Influenceurs), Expansion (Géographique, Universités, White Label, Marketplace).",
+      "image_plan": "Timeline des 3 phases avec icônes pour chaque canal d'acquisition, entonnoir de conversion montrant le parcours de l'utilisateur",
+      "slide_template_key": ""
+    },
+    {
+      "id": "equipe",
+      "title": "Équipe Fondatrice - Expertise en EdTech et IA",
+      "summary": "Une équipe de serial entrepreneurs avec 25 ans d'expérience cumulée. CEO (Ex-VP OpenClassrooms, MBA HEC, 2 exits), CTO (Ex-Lead AI Engineer Google Brain, PhD Stanford), CPO (Ex-Head of Design Coursera, 10 ans UX/UI). Conseillers stratégiques de renom.",
+      "image_plan": "Photos professionnelles des 3 fondateurs en cercle, logos des entreprises précédentes (OpenClassrooms, Google, Coursera, HEC, Stanford)",
+      "slide_template_key": ""
+    },
+    {
+      "id": "roadmap",
+      "title": "Roadmap Produit - Innovation Continue sur 18 Mois",
+      "summary": "Plan de développement en 4 trimestres : Q4 2025 (MVP & Lancement), Q1 2026 (Personnalisation IA), Q2-Q3 2026 (Gamification & Social), Q4 2026-Q1 2027 (IA Générative & VR). Fonctionnalités clés : avatars personnalisables, génération de contenu IA, réalité virtuelle.",
+      "image_plan": "Timeline horizontale avec 4 phases, icônes pour chaque fonctionnalité majeure (IA, VR, mobile, gamification)",
+      "slide_template_key": ""
+    },
+    {
+      "id": "fonds",
+      "title": "Utilisation des Fonds - Allocation Stratégique",
+      "summary": "Levée de 2M EUR pour atteindre 500K utilisateurs. Allocation : Développement Produit (40% - 800K EUR), Marketing & Acquisition (35% - 700K EUR), Opérations & Admin (15% - 300K EUR), Réserve & Imprévus (10% - 200K EUR). Objectifs à 24 mois : 50K utilisateurs, 2K abonnés, 696K EUR revenu.",
+      "image_plan": "Graphique en camembert de l'allocation des fonds avec pourcentages et montants, timeline des objectifs à 24 mois",
+      "slide_template_key": ""
+    },
+    {
+      "id": "risques",
+      "title": "Risques & Mitigation - Anticipation Proactive",
+      "summary": "5 risques majeurs identifiés avec stratégies de mitigation : Concurrence des géants (focus francophone), Adoption lente IA (tests A/B), Dépendance APIs tierces (modèles propriétaires), Réglementation RGPD (audit complet), Taux de churn élevé (onboarding optimisé).",
+      "image_plan": "Matrice risques 2x2 (probabilité vs impact) avec les 5 risques positionnés, icônes pour chaque stratégie de mitigation",
+      "slide_template_key": ""
+    },
+    {
+      "id": "kpis",
+      "title": "Métriques de Succès - KPIs pour Piloter la Croissance",
+      "summary": "10 indicateurs clés suivis quotidiennement : Acquisition (trafic 100K/mois, conversion 3-6%, CAC 50→35 EUR, K-factor 1,2), Engagement (complétion 87%, 45 min/session, 4,2 sessions/semaine, NPS 65), Rétention & Monétisation (rétention 75%, LTV 870 EUR, LTV/CAC 17,4x, churn <5%).",
+      "image_plan": "Dashboard avec 3 sections (Acquisition, Engagement, Rétention), graphiques pour chaque KPI clé (jauges, courbes, barres)",
+      "slide_template_key": ""
+    },
+    {
+      "id": "vision",
+      "title": "Vision Long-Terme - Leader Francophone EdTech IA",
+      "summary": "D'ici 2030, Eduskile sera la plateforme de référence pour 5 millions d'apprenants francophones avec une valorisation de 500M EUR. Jalons : 2025-2027 (Domination France), 2027-2029 (Expansion Afrique), 2029-2030 (Leadership Francophonie), 2030+ (Expansion Internationale). Impact social : 500K personnes formées et employées.",
+      "image_plan": "Timeline 2025-2030 avec jalons clés, carte du monde montrant l'expansion géographique progressive, graphique de croissance de la valorisation",
+      "slide_template_key": ""
+    },
+    {
+      "id": "appel_action",
+      "title": "Appel à l'Action - Rejoignez la Révolution EdTech",
+      "summary": "Investissez dans l'avenir de l'éducation : 2M EUR recherchés (Série A), valorisation pré-money 8M EUR, dilution 20%, retour attendu 10-15x. Pourquoi investir : marché en croissance (14% CAGR), technologie propriétaire, équipe expérimentée, traction validée, rentabilité Année 3. Prochaines étapes : Due diligence, Rencontre équipe, Term sheet, Closing Q4 2025.",
+      "image_plan": "Photo de l'équipe souriante et confiante, logo Eduskile en grand, bouton CTA 'Investir maintenant', graphique montrant le retour sur investissement 10-15x",
+      "slide_template_key": ""
+    },
+    {
+      "id": "annexes",
+      "title": "Annexes - Données Complémentaires",
+      "summary": "Informations supplémentaires disponibles sur demande : Business plan détaillé (50 pages), Modèle financier Excel (5 ans), Analyse de marché approfondie, Roadmap technique détaillée, Contrats partenaires signés, Testimonials clients (vidéos), Démo produit interactive. Contact : invest@eduskile.com",
+      "image_plan": "Icônes de documents (PDF, Excel, vidéo), logos des sources de données (Coursera, Udemy, Grand View Research, Statista), coordonnées de contact",
+      "slide_template_key": ""
+    }
+  ]
+}
